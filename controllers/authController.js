@@ -1,8 +1,10 @@
 const userModel = require("../models/userModel");
 const bcrypt = require("bcryptjs");
+const JWT = require('jsonwebtoken')
 const registerController = async (req, res) => {
   try {
     const { username, email, password, address, phone } = req.body;
+    //VALIDATION
     if (!username || !email || !password || !address || !phone) {
       return res.status(500).send({
         success: false,
@@ -18,7 +20,11 @@ const registerController = async (req, res) => {
         message: "Email already taken",
       });
     }
+
+    //Password encryption hashed
     const hashedPassword = await bcrypt.hash(password, 10);
+
+    //register || user
     const user = await userModel.create({
       username,
       email,
@@ -26,7 +32,7 @@ const registerController = async (req, res) => {
       address,
       phone,
     });
-    res.status(201).send({
+    return res.status(201).send({
       success: true,
       message: "user created successfully",
       user,
@@ -43,13 +49,15 @@ const registerController = async (req, res) => {
 const loginController = async (req, res) => {
   try {
     const { email, password } = req.body;
-
+//Validation
     if (!email || !password) {
-      res.status(400).send({
+      return res.status(400).send({
         success: false,
         message: "Enter valid data",
       });
     }
+
+  //LOGIN || user
     const user = await userModel.findOne({ email });
     if (!user) {
       return res.status(404).send({
@@ -58,12 +66,15 @@ const loginController = async (req, res) => {
       });
     }
     const isMatch = await bcrypt.compare(password, user.password);
+    //match the password
     if (!isMatch) {
-      res.status(401).send({
+      return res.status(401).send({
         success: false,
         message: "Invalid",
       });
     }
+    // Secret Ket generation
+    const token = JWT.sign({id: user._id}, process.env.JWT_SECRET_KEY, {expiresIn:"7d"})
     const userData = user.toObject();
     delete userData.password;
 
@@ -71,12 +82,11 @@ const loginController = async (req, res) => {
     return res.status(200).send({
       success: true,
       message: "Login successfully",
+      token,
       user: userData,
     });
 
-    console.log(user);
-    console.log("User:", user);
-    console.log("Password Match:", isMatch);
+  
   } catch (error) {
     res.status(500).send({
       success: false,
