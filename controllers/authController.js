@@ -32,10 +32,13 @@ const registerController = async (req, res) => {
       address,
       phone,
     });
+    const userData = user.toObject();
+delete userData.password;
+
     return res.status(201).send({
       success: true,
       message: "user created successfully",
-      user,
+      user:userData
     });
   } catch (error) {
     res.status(404).send({
@@ -58,7 +61,7 @@ const loginController = async (req, res) => {
     }
 
   //LOGIN || user
-    const user = await userModel.findOne({ email });
+    const user = await userModel.findOne({ email },);
     if (!user) {
       return res.status(404).send({
         success: false,
