@@ -33,6 +33,10 @@ const userSchema = new mongoose.Schema(
       default:
         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFRPWm9XgiagoZOS1r5UmtkqOScHUn9Y86fr3d9EgcIg&s=10",
     },
+    answer:{
+      type: String,
+      required:[true, "answer is required"]
+    }
   },
   { timestamps: true },
 );

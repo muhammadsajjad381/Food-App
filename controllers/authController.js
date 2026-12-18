@@ -3,9 +3,9 @@ const bcrypt = require("bcryptjs");
 const JWT = require("jsonwebtoken");
 const registerController = async (req, res) => {
   try {
-    const { username, email, password, address, phone } = req.body;
+    const { username, email, password, address, phone, answer } = req.body;
     //VALIDATION
-    if (!username || !email || !password || !address || !phone) {
+    if (!username || !email || !password || !address || !phone || !answer) {
       return res.status(500).send({
         success: false,
         message: "Provide all fields data",
@@ -31,6 +31,7 @@ const registerController = async (req, res) => {
       password: hashedPassword,
       address,
       phone,
+      answer,
     });
     const userData = user.toObject();
     delete userData.password;
@@ -82,6 +83,7 @@ const loginController = async (req, res) => {
     });
     const userData = user.toObject();
     delete userData.password;
+    delete userData._id;
 
     console.log("Email received:", email);
     return res.status(200).send({
@@ -94,7 +96,7 @@ const loginController = async (req, res) => {
     res.status(500).send({
       success: false,
       message: "Error in Login APi",
-      error,
+      error: error.message,
     });
   }
 };

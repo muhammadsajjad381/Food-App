@@ -1,4 +1,5 @@
 
+const bcrypt = require("bcryptjs");
 const userModel = require("../models/userModel");
 
 // GET USER INFO
@@ -13,9 +14,6 @@ const getUserController = async (req, res) => {
         message: "User Not Found",
       });
     }
-
-    // Hide password
-    user.password = undefined;
 
     return res.status(200).send({
       success: true,
@@ -49,7 +47,7 @@ const getUserUpdate = async (req, res) => {
     if(phone) user.phone = phone
     //saved user
     await user.save()
-    return res.status(201).send({
+    return res.status(200).send({
       success: true,
       message: "User Updated"
     })
@@ -62,5 +60,37 @@ const getUserUpdate = async (req, res) => {
   }
 
 }
+const resetController = async (req, res) => {
+  try {
+    const {email, newPassword, answer} = req.body
+     if(!email || !newPassword || !answer){
+      return res.status(500).send({
+        success:false,
+        message: "provide all field"
+      })
+    }
+    const user = await userModel.findOne({email, answer})
+     if(!user){
+      return res.status(500).send({
+        success:false,
+        message: "User Not Found"
+      })
+    }
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    user.password = hashedPassword
+    await user.save()
+    res.status(200).send({
+      success: true,
+      message:"password reset successfully"
+    })
+  
+  } catch (error) {
+    res.status(500).send({
+      success:false,
+      message: "Error in resetPassword API",
+      error
+    })
+  }
+}
 
-module.exports = { getUserController, getUserUpdate };
+module.exports = { getUserController, getUserUpdate, resetController };
