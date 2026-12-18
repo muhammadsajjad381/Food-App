@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
     },
     userType: {
       type: String,
-      required: [true, "user type is requiredd"],
+      required: [true, "user type is required"],
       default: "client",
       enum: ["client", "admin", "vendor", "driver"],
     },

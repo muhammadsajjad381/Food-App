@@ -1,6 +1,6 @@
 const userModel = require("../models/userModel");
 const bcrypt = require("bcryptjs");
-const JWT = require('jsonwebtoken')
+const JWT = require("jsonwebtoken");
 const registerController = async (req, res) => {
   try {
     const { username, email, password, address, phone } = req.body;
@@ -33,12 +33,12 @@ const registerController = async (req, res) => {
       phone,
     });
     const userData = user.toObject();
-delete userData.password;
+    delete userData.password;
 
     return res.status(201).send({
       success: true,
       message: "user created successfully",
-      user:userData
+      user: userData,
     });
   } catch (error) {
     res.status(404).send({
@@ -52,7 +52,7 @@ delete userData.password;
 const loginController = async (req, res) => {
   try {
     const { email, password } = req.body;
-//Validation
+    //Validation
     if (!email || !password) {
       return res.status(400).send({
         success: false,
@@ -60,8 +60,8 @@ const loginController = async (req, res) => {
       });
     }
 
-  //LOGIN || user
-    const user = await userModel.findOne({ email },);
+    //LOGIN || user
+    const user = await userModel.findOne({ email });
     if (!user) {
       return res.status(404).send({
         success: false,
@@ -77,7 +77,9 @@ const loginController = async (req, res) => {
       });
     }
     // Secret Ket generation
-    const token = JWT.sign({id: user._id}, process.env.JWT_SECRET_KEY, {expiresIn:"7d"})
+    const token = JWT.sign({ id: user._id }, process.env.JWT_SECRET_KEY, {
+      expiresIn: "7d",
+    });
     const userData = user.toObject();
     delete userData.password;
 
@@ -88,8 +90,6 @@ const loginController = async (req, res) => {
       token,
       user: userData,
     });
-
-  
   } catch (error) {
     res.status(500).send({
       success: false,
