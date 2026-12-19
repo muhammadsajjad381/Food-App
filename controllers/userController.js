@@ -93,4 +93,27 @@ const resetController = async (req, res) => {
   }
 }
 
-module.exports = { getUserController, getUserUpdate, resetController };
+const deleteController = async (req, res) => {
+  try {
+    const user = await userModel.findByIdAndDelete(req.userId)
+    if(!user){
+      return res.status(404).send({
+        success:false,
+        message:"user Not Found"
+      })
+    }
+    res.status(200).send({
+      success:true,
+      message:"User deleted successfully"
+    })
+  } catch (error) {
+    console.log(`Error`, error)
+    res.status(500).send({
+      success: false,
+      message: "Error in Delete Api",
+      error:error.message
+    })
+  }
+}
+
+module.exports = { getUserController, getUserUpdate, resetController, deleteController };
