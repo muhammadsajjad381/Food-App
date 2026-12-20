@@ -116,4 +116,5 @@ const deleteController = async (req, res) => {
   }
 }
 
+
 module.exports = { getUserController, getUserUpdate, resetController, deleteController };

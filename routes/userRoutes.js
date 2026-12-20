@@ -13,4 +13,5 @@ router.post('/reserPassword', authMiddleware, resetController)
 // Delete User Account
 router.delete('/deleteUser', authMiddleware, deleteController)
 
+
 module.exports = router
