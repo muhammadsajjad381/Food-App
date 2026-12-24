@@ -153,9 +153,63 @@ const deleteRestaurantController = async (req, res) => {
       }));
   }
 };
+
+const updateRestaurantController = async (req, res) => {
+  try {
+    const restaurantId = req.params.id;
+
+    if (!restaurantId) {
+      return res.status(400).json({
+        success: false,
+        message: "Please provide a restaurant ID",
+      });
+    }
+
+    // 1. Find the restaurant first to verify existence and ownership
+    const restaurant = await Restaurant.findById(restaurantId);
+    if (!restaurant) {
+      return res.status(404).json({
+        success: false,
+        message: "No restaurant found with this ID",
+      });
+    }
+
+    // 2. Verify that the logged-in user is the creator/owner
+    if (restaurant.owner.toString() !== req.userId) {
+      return res.status(403).json({
+        success: false,
+        message: "Forbidden: You are not authorized to update this restaurant",
+      });
+    }
+    // 3. Prevent changing the owner field via req.body
+    const updateData = { ...(req.body || {}) };
+    delete updateData.owner;
+
+    // 4. Update the restaurant and return the updated document
+    const updatedRestaurant = await Restaurant.findByIdAndUpdate(
+      restaurantId,
+      updateData,
+      { new: true, runValidators: true },
+    ).select("-__v");
+
+    res.status(200).json({
+      success: true,
+      message: "Restaurant updated successfully",
+      restaurant: updatedRestaurant,
+    });
+  } catch (error) {
+    console.error("Update Restaurant Error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Error in Update Restaurant API",
+      error: error.message,
+    });
+  }
+};
 module.exports = {
   createRestaurant,
   getAllRestaurantController,
   getSingleRestaurant,
   deleteRestaurantController,
+  updateRestaurantController
 };
