@@ -12,7 +12,7 @@ const categorySchema = new mongoose.Schema(
       type: String,
       default: "myImage.com",
     },
-    createBy: {
+    createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "user",
       required: true,

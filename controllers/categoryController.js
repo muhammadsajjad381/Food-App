@@ -1,4 +1,5 @@
 const Category = require("../models/categoryModel");
+const mongoose = require('mongoose');
 
 const createCategoryController = async (req, res) => {
   try {
