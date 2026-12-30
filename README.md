@@ -113,3 +113,31 @@ Muhammad Sajjad
 • Portfolio: msajjad-swart.vercel.app
 • GitHub: @muhammadsajjad381
 • LinkedIn: linkedin.com
+
+
+Food-App/
+├── API_Screenshots/           # Tested Thunder Client / Postman API responses
+├── config/
+│   └── db.js                  # MongoDB Atlas connection setup
+├── controllers/
+│   ├── authController.js      # Register & login handlers
+│   ├── categoryController.js  # Category CRUD with creator verification
+│   ├── foodController.js      # Food CRUD, restaurant menu lookup & population
+│   ├── restaurantController.js# Restaurant CRUD with owner verification
+│   └── userController.js      # User profile management
+├── middlewares/
+│   └── authMiddleware.js      # JWT Bearer token verification & userId injection
+├── models/
+│   ├── categoryModel.js       # Category schema
+│   ├── foodModel.js           # Food schema (refs: Category, Restaurant, User)
+│   ├── resturantModel.js      # Restaurant schema (ref: User)
+│   └── userModel.js           # User schema
+├── routes/
+│   ├── authRoutes.js
+│   ├── categoryRoutes.js
+│   ├── foodRoutes.js
+│   ├── restaurantRoutes.js
+│   └── userRoutes.js
+├── .gitignore
+├── package.json
+└── server.js  
