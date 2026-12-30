@@ -1,8 +1,7 @@
 const express = require('express');
 const cors = require('cors')
 const morgan = require('morgan');
-const app = express()
-const userRoute = require('./routes/userRoutes');
+const app = express();
 const  connectDB  = require('./config/db');
 require('dotenv').config()
  
@@ -16,9 +15,10 @@ app.use(morgan('dev'))
 // app.use('/api/v1', router )
 app.use('/api/v1/auth', require('./routes/authRoutes'))
 // app.use('/api/v1/auth', require('./routes/authRoutes'))
-app.use('/api/v1/user', userRoute)
+app.use('/api/v1/user', require('./routes/userRoutes'))
 app.use('/api/v1/restaurant', require('./routes/restaurantRoutes'))
 app.use('/api/v1/category', require('./routes/categoryRoutes'))
+app.use('/api/v1/food', require('./routes/foodRoutes'))
 app.get('/', (req, res) => {
     return res
     .status(200)
