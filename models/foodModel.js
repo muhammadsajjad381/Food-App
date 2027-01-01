@@ -21,7 +21,7 @@ const foodSchema = new mongoose.Schema(
       default: 'https://placeholder.com',
     },
     foodTags: {
-      type: String, // e.g., "Spicy, Best Seller, Halal"
+      type: String, 
     },
     category: {
       type: mongoose.Schema.Types.ObjectId,

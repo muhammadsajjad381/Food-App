@@ -245,8 +245,8 @@ const updateFoodController = async (req, res) => {
 
 // DELETE FOOD BY ID (OWNER ONLY)
 
-const deleteFoodController = async (req, res) => { }
-try {
+const deleteFoodController = async (req, res) => { 
+  try {
      const { id } = req.params;
 
       if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -285,6 +285,8 @@ try {
       error: error.message,
     });
 }
+}
+
 module.exports = {
   createFoodController,
   getAllFoodsController,
