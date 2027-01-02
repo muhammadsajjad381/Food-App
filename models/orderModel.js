@@ -78,5 +78,7 @@ orderSchema.pre("validate", function (next) {
   } else {
     this.totalAmount = 0;
   }
-  next();
+
 });
+
+module.exports = mongoose.model('Orders', orderSchema)
